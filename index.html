@@ -38,212 +38,450 @@
 </script>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0C0E'/%3E%3Cpath d='M7 10 L13 16 L7 22' fill='none' stroke='%236d94a8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='16' y1='22' x2='25' y2='22' stroke='%236d94a8' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f4f6f8">
 
 <style>
+  :root {
+    --bg: #f4f6f8;
+    --sheet: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --subtle: #64748b;
+    --border: #e2e8f0;
+    --chip-bg: #f1f5f9;
+    --accent: #0f172a;
+    --link: #1e40af;
+  }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
+    margin: 0;
+    padding: clamp(0.75rem, 3vw, 2.5rem) clamp(0.6rem, 2.5vw, 1.5rem);
+    background: var(--bg);
+    color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: clamp(14px, 0.35vw + 13px, 15.5px);
     line-height: 1.55;
-    color: #111;
-    background: #fff;
-    width: min(100%, 860px);
-    margin: clamp(0.75rem, 3vw, 2.25rem) auto;
-    padding: 0 clamp(0.9rem, 3.5vw, 2rem) clamp(2rem, 5vw, 3.5rem);
-    font-size: clamp(14px, 1.4vw + 10px, 16px);
     overflow-wrap: break-word;
   }
+  .sheet {
+    width: min(100%, 880px);
+    margin: 0 auto;
+    background: var(--sheet);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
+  }
   header {
-    border-bottom: 2px solid #111;
-    padding-bottom: 0.9rem;
-    margin-bottom: 1.35rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 0.75rem 1.25rem;
+    gap: 1rem 1.5rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--ink);
   }
-  .header-main { flex: 1 1 320px; }
+  .header-main { flex: 1 1 340px; }
   h1 {
     margin: 0 0 0.2rem;
-    font-size: clamp(1.5rem, 3.2vw + 0.7rem, 2.1rem);
-    line-height: 1.2;
-    letter-spacing: -0.015em;
+    font-size: clamp(1.65rem, 2.5vw + 0.9rem, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 700;
   }
   .subtitle {
-    margin: 0 0 0.55rem;
-    color: #333;
+    margin: 0 0 0.75rem;
+    color: var(--muted);
     font-weight: 500;
-    font-size: clamp(0.92rem, 1.2vw + 0.65rem, 1.05rem);
+    font-size: clamp(0.95rem, 0.6vw + 0.8rem, 1.08rem);
   }
   .contact {
-    font-size: 0.9em;
-    color: #333;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 1rem;
+    gap: 0.45rem 0.9rem;
+    font-size: 0.88em;
+    color: var(--muted);
     align-items: center;
   }
+  .contact span::before {
+    content: "📍 ";
+    font-size: 0.9em;
+  }
   .contact a {
-    color: #111;
+    color: var(--ink);
     text-decoration: none;
-    border-bottom: 1px solid #999;
-    padding: 0.1rem 0;
+    border-bottom: 1px solid #cbd5e1;
+    transition: border-color 0.15s ease, color 0.15s ease;
   }
-  .contact a:hover, .contact a:focus-visible { border-bottom-color: #111; }
-  .site-btn {
-    display: inline-block;
-    padding: 0.5rem 0.95rem;
-    background: #111;
-    color: #fff;
-    text-decoration: none;
-    font-size: 0.88em;
+  .contact a:hover, .contact a:focus-visible {
+    color: var(--link);
+    border-bottom-color: var(--link);
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.52rem 0.95rem;
+    border-radius: 6px;
+    font-size: 0.86em;
     font-weight: 600;
-    border-radius: 5px;
-    white-space: nowrap;
-    transition: background-color 0.15s ease;
-  }
-  .site-btn:hover, .site-btn:focus-visible { background: #333; }
-  section { margin-bottom: clamp(1.1rem, 2.5vw, 1.5rem); }
-  h2 {
-    font-size: 0.92em;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 0.25rem;
-    margin: 0 0 0.65rem;
-  }
-  p { margin: 0 0 0.5rem; }
-  ul { margin: 0; padding-left: 1.15rem; }
-  li { margin-bottom: 0.55rem; }
-  .proj-head { font-weight: 600; }
-  .proj-lang { color: #444; font-weight: 400; font-size: 0.9em; }
-  .proj-link {
-    color: #333;
-    font-size: 0.85em;
     text-decoration: none;
-    border-bottom: 1px solid #aaa;
-    margin-left: 0.35rem;
+    cursor: pointer;
+    border: 1px solid var(--ink);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     white-space: nowrap;
   }
-  .proj-link:hover, .proj-link:focus-visible { border-bottom-color: #111; color: #111; }
+  .btn-primary {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-primary:hover, .btn-primary:focus-visible {
+    background: #1e293b;
+    border-color: #1e293b;
+  }
+  .btn-secondary {
+    background: #fff;
+    color: var(--ink);
+    border-color: var(--border);
+    font-family: inherit;
+  }
+  .btn-secondary:hover, .btn-secondary:focus-visible {
+    background: var(--chip-bg);
+    border-color: #cbd5e1;
+  }
+  section { margin-bottom: 1.5rem; }
+  section:last-child { margin-bottom: 0; }
+  h2 {
+    font-size: 0.82em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.35rem;
+    margin: 0 0 0.85rem;
+  }
+  .summary {
+    margin: 0;
+    color: #1e293b;
+  }
   .skills-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.45rem 1.5rem;
+    gap: 0.75rem 1.25rem;
   }
-  .skills-grid p { margin: 0; }
+  .skill-group {
+    background: #fafbfc;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 0.7rem 0.85rem;
+  }
+  .skill-label {
+    font-size: 0.8em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--subtle);
+    margin: 0 0 0.45rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .chip {
+    background: var(--chip-bg);
+    color: var(--ink);
+    font-size: 0.84em;
+    font-weight: 500;
+    padding: 0.18rem 0.55rem;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+  }
+  .projects-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .project-item {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .project-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .project-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 0.75rem;
+    margin-bottom: 0.2rem;
+  }
+  .project-title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .proj-name {
+    font-weight: 700;
+    font-size: 1.02em;
+    color: var(--ink);
+  }
+  .proj-lang {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--chip-bg);
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+  }
+  .proj-link {
+    font-size: 0.84em;
+    font-weight: 500;
+    color: var(--link);
+    text-decoration: none;
+  }
+  .proj-link:hover, .proj-link:focus-visible { text-decoration: underline; }
+  .proj-desc {
+    margin: 0;
+    color: #334155;
+    font-size: 0.94em;
+  }
+  .edu-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+  .edu-row p { margin: 0; }
+  .edu-loc { color: var(--muted); font-size: 0.92em; }
+
   @media (min-width: 640px) {
     .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .skills-grid .full-span { grid-column: 1 / -1; }
   }
-  @media (max-width: 480px) {
-    .contact { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
-    ul { padding-left: 1rem; }
-    .site-btn { width: 100%; text-align: center; }
+  @media (max-width: 520px) {
+    body { padding: 0; background: var(--sheet); }
+    .sheet { border: none; border-radius: 0; box-shadow: none; padding: 1.15rem 1rem 2.25rem; }
+    .contact { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+    .header-actions { width: 100%; }
+    .btn { flex: 1 1 auto; }
   }
   @media print {
-    body { margin: 0; padding: 0; width: 100%; max-width: none; font-size: 12.5px; }
-    a { border-bottom: none !important; }
-    .site-btn { display: none; }
-    .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body { margin: 0; padding: 0; background: #fff; font-size: 12px; line-height: 1.45; }
+    .sheet { width: 100%; max-width: none; border: none; border-radius: 0; box-shadow: none; padding: 0; }
+    .header-actions { display: none; }
+    .contact a { border-bottom: none; color: #111; }
+    .proj-link { color: #333; }
+    .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
     .skills-grid .full-span { grid-column: 1 / -1; }
+    .skill-group { background: #fff; padding: 0.45rem 0.6rem; }
+    section { margin-bottom: 1rem; }
+    .project-item { page-break-inside: avoid; padding-bottom: 0.45rem; }
   }
 </style>
 </head>
 <body>
-  <header>
-    <div class="header-main">
-      <h1>Itznan</h1>
-      <p class="subtitle">1st-Year AI Student · Systems &amp; Native Software Engineering</p>
-      <div class="contact">
-        <span>Rajkot, Gujarat, India</span>
-        <a href="mailto:vishalxnan@gmail.com">vishalxnan@gmail.com</a>
-        <a href="https://github.com/itznan" target="_blank" rel="noopener">github.com/itznan</a>
-        <a href="https://www.youtube.com/@butterrnannnn" target="_blank" rel="noopener">youtube.com/@butterrnannnn</a>
+  <div class="sheet">
+    <header>
+      <div class="header-main">
+        <h1>Itznan</h1>
+        <p class="subtitle">1st-Year AI Student · Systems &amp; Native Software Engineering</p>
+        <div class="contact">
+          <span>Rajkot, Gujarat, India</span>
+          <a href="mailto:vishalxnan@gmail.com">vishalxnan@gmail.com</a>
+          <a href="https://github.com/itznan" target="_blank" rel="noopener">github.com/itznan</a>
+          <a href="https://www.youtube.com/@butterrnannnn" target="_blank" rel="noopener">youtube.com/@butterrnannnn</a>
+        </div>
       </div>
-    </div>
-    <a class="site-btn" href="/site/">Open Full Website →</a>
-  </header>
-
-  <main>
-    <section>
-      <h2>Summary</h2>
-      <p>
-        1st-year AI student focused on systems programming, native Windows utilities, hardware/GPU tooling, and AI-assisted engineering workflows. Experienced in building fast, zero-bloat CLI and desktop applications in Rust, Go, Python, C#, Kotlin, and TypeScript.
-      </p>
-    </section>
-
-    <section>
-      <h2>Technical Skills</h2>
-      <div class="skills-grid">
-        <p><strong>Languages:</strong> Rust, Go, Python, C#, Kotlin, TypeScript, JavaScript, SQL</p>
-        <p><strong>Systems &amp; APIs:</strong> Win32 / Windows API, WASAPI, HID / Hardware I/O, GPU &amp; Shaders, ADB</p>
-        <p class="full-span"><strong>Frameworks &amp; Tooling:</strong> FastAPI, React, Tailwind CSS, Node.js, Material 3 / Jetpack Compose, Model Context Protocol (MCP)</p>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="/site/">Open Full Website →</a>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">Print / PDF</button>
       </div>
-    </section>
+    </header>
 
-    <section>
-      <h2>Selected Projects</h2>
-      <ul>
-        <li>
-          <span class="proj-head">fanrgbmpgb550</span> <span class="proj-lang">(Rust)</span>
-          <a class="proj-link" href="https://github.com/itznan/fanrgbmpgb550" target="_blank" rel="noopener">github</a>
-          — Native CLI lighting controller for MSI MPG B550 motherboards and Gigabyte GPUs with WASAPI audio visualizer and custom JSON effects.
-        </li>
-        <li>
-          <span class="proj-head">dspd</span> <span class="proj-lang">(Rust)</span>
-          <a class="proj-link" href="https://github.com/itznan/dspd" target="_blank" rel="noopener">github</a>
-          — Fast, safe, single-binary disk benchmarking utility for Windows.
-        </li>
-        <li>
-          <span class="proj-head">netswitch</span> <span class="proj-lang">(Rust)</span>
-          <a class="proj-link" href="https://github.com/itznan/netswitch" target="_blank" rel="noopener">github</a>
-          — Minimal Windows 11 desktop utility to toggle network adapters, switch active internet routes, and run Ookla Speedtest CLI.
-        </li>
-        <li>
-          <span class="proj-head">naantree</span> <span class="proj-lang">(Rust)</span>
-          <a class="proj-link" href="https://github.com/itznan/naantree" target="_blank" rel="noopener">github</a>
-          — Modular multi-agent coordination CLI and skill protocol for autonomous coding agents sharing a single repository and branch.
-        </li>
-        <li>
-          <span class="proj-head">obs-mcp</span> <span class="proj-lang">(TypeScript)</span>
-          <a class="proj-link" href="https://github.com/itznan/obs-mcp" target="_blank" rel="noopener">github</a>
-          — Enhanced Model Context Protocol (MCP) server for OBS Studio with v5 parity, dynamic filtering, compound tools, vision inspection, and safety guardrails.
-        </li>
-        <li>
-          <span class="proj-head">stash</span> <span class="proj-lang">(Kotlin)</span>
-          <a class="proj-link" href="https://github.com/itznan/stash" target="_blank" rel="noopener">github</a>
-          — Minimalist, 100% offline personal finance, dual-wallet, and peer-to-peer debt tracker for Android built with Material 3.
-        </li>
-        <li>
-          <span class="proj-head">diagonalnet</span> <span class="proj-lang">(Go)</span>
-          <a class="proj-link" href="https://github.com/itznan/diagonalnet" target="_blank" rel="noopener">github</a>
-          — Pure Go zero-dependency deep learning engine featuring 13-channel spatial difference manifold calculus and a high-performance CPU runtime.
-        </li>
-        <li>
-          <span class="proj-head">nanaccel</span> <span class="proj-lang">(Rust)</span>
-          <a class="proj-link" href="https://github.com/itznan/nanaccel" target="_blank" rel="noopener">github</a>
-          — Lightweight GPU-accelerated video decoder, encoder, and shader processing engine.
-        </li>
-        <li>
-          <span class="proj-head">pankha</span> <span class="proj-lang">(C# / Rust)</span>
-          <a class="proj-link" href="https://github.com/itznan/pankha" target="_blank" rel="noopener">github</a>
-          — Unified hardware fan control and telemetry application for 64-bit Windows.
-        </li>
-        <li>
-          <span class="proj-head">wincallnotifier</span> <span class="proj-lang">(Rust)</span>
-          <a class="proj-link" href="https://github.com/itznan/wincallnotifier" target="_blank" rel="noopener">github</a>
-          — 100% offline Windows utility that detects Android phone calls via USB/ADB and displays desktop toast notifications.
-        </li>
-      </ul>
-    </section>
+    <main>
+      <section>
+        <h2>Summary</h2>
+        <p class="summary">
+          1st-year AI student focused on systems programming, native Windows utilities, hardware/GPU tooling, and AI-assisted engineering workflows. Experienced in building fast, zero-bloat CLI and desktop applications in Rust, Go, Python, C#, Kotlin, and TypeScript.
+        </p>
+      </section>
 
-    <section>
-      <h2>Education</h2>
-      <p><strong>1st-Year AI Student</strong> — Rajkot, Gujarat, India</p>
-    </section>
-  </main>
+      <section>
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <p class="skill-label">Languages</p>
+            <div class="chips">
+              <span class="chip">Rust</span>
+              <span class="chip">Go</span>
+              <span class="chip">Python</span>
+              <span class="chip">C#</span>
+              <span class="chip">Kotlin</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">SQL</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <p class="skill-label">Systems &amp; APIs</p>
+            <div class="chips">
+              <span class="chip">Win32 / Windows API</span>
+              <span class="chip">WASAPI</span>
+              <span class="chip">HID / Hardware I/O</span>
+              <span class="chip">GPU &amp; Shaders</span>
+              <span class="chip">ADB</span>
+            </div>
+          </div>
+          <div class="skill-group full-span">
+            <p class="skill-label">Frameworks &amp; Tooling</p>
+            <div class="chips">
+              <span class="chip">FastAPI</span>
+              <span class="chip">React</span>
+              <span class="chip">Tailwind CSS</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">Material 3 / Jetpack Compose</span>
+              <span class="chip">Model Context Protocol (MCP)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Selected Projects</h2>
+        <div class="projects-list">
+          <article class="project-item">
+            <div class="project-top">
+              <div class="project-title-wrap">
+                <span class="proj-name">fanrgbmpgb550</span>
+                <span class="proj-lang">Rust</span>
+              </div>
+              <a class="proj-link" href="https://github.com/itznan/fanrgbmpgb550" target="_blank" rel="noopener">github.com/itznan/fanrgbmpgb550 ↗</a>
+            </div>
+            <p class="proj-desc">Native CLI lighting controller for MSI MPG B550 motherboards and Gigabyte GPUs with WASAPI audio visualizer and custom JSON effects.</p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-top">
+              <div class="project-title-wrap">
+                <span class="proj-name">dspd</span>
+                <span class="proj-lang">Rust</span>
+              </div>
+              <a class="proj-link" href="https://github.com/itznan/dspd" target="_blank" rel="noopener">github.com/itznan/dspd ↗</a>
+            </div>
+            <p class="proj-desc">Fast, safe, single-binary disk benchmarking utility for Windows.</p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-top">
+              <div class="project-title-wrap">
+                <span class="proj-name">netswitch</span>
+                <span class="proj-lang">Rust</span>
+              </div>
+              <a class="proj-link" href="https://github.com/itznan/netswitch" target="_blank" rel="noopener">github.com/itznan/netswitch ↗</a>
+            </div>
+            <p class="proj-desc">Minimal Windows 11 desktop utility to toggle network adapters, switch active internet routes, and run Ookla Speedtest CLI.</p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-top">
+              <div class="project-title-wrap">
+                <span class="proj-name">naantree</span>
+                <span class="proj-lang">Rust</span>
+              </div>
+              <a class="proj-link" href="https://github.com/itznan/naantree" target="_blank" rel="noopener">github.com/itznan/naantree ↗</a>
+            </div>
+            <p class="proj-desc">Modular multi-agent coordination CLI and skill protocol for autonomous coding agents sharing a single repository and branch.</p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-top">
+              <div class="project-title-wrap">
+                <span class="proj-name">obs-mcp</span>
+                <span class="proj-lang">TypeScript</span>
+              </div>
+              <a class="proj-link" href="https://github.com/itznan/obs-mcp" target="_blank" rel="noopener">github.com/itznan/obs-mcp ↗</a>
+            </div>
+            <p class="proj-desc">Enhanced Model Context Protocol (MCP) server for OBS Studio with v5 parity, dynamic filtering, compound tools, vision inspection, and safety guardrails.</p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-top">
+              <div class="project-title-wrap">
+                <span class="proj-name">stash</span>
+                <span class="proj-lang">Kotlin</span>
+              </div>
+              <a class="proj-link" href="https://github.com/itznan/stash" target="_blank" rel="noopener">github.com/itznan/stash ↗</a>
+            </div>
+            <p class="proj-desc">Minimalist, 100% offline personal finance, dual-wallet, and peer-to-peer debt tracker for Android built with Material 3.</p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-top">
+              <div class="project-title-wrap">
+                <span class="proj-name">diagonalnet</span>
+                <span class="proj-lang">Go</span>
+              </div>
+              <a class="proj-link" href="https://github.com/itznan/diagonalnet" target="_blank" rel="noopener">github.com/itznan/diagonalnet ↗</a>
+            </div>
+            <p class="proj-desc">Pure Go zero-dependency deep learning engine featuring 13-channel spatial difference manifold calculus and a high-performance CPU runtime.</p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-top">
+              <div class="project-title-wrap">
+                <span class="proj-name">nanaccel</span>
+                <span class="proj-lang">Rust</span>
+              </div>
+              <a class="proj-link" href="https://github.com/itznan/nanaccel" target="_blank" rel="noopener">github.com/itznan/nanaccel ↗</a>
+            </div>
+            <p class="proj-desc">Lightweight GPU-accelerated video decoder, encoder, and shader processing engine.</p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-top">
+              <div class="project-title-wrap">
+                <span class="proj-name">pankha</span>
+                <span class="proj-lang">C# / Rust</span>
+              </div>
+              <a class="proj-link" href="https://github.com/itznan/pankha" target="_blank" rel="noopener">github.com/itznan/pankha ↗</a>
+            </div>
+            <p class="proj-desc">Unified hardware fan control and telemetry application for 64-bit Windows.</p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-top">
+              <div class="project-title-wrap">
+                <span class="proj-name">wincallnotifier</span>
+                <span class="proj-lang">Rust</span>
+              </div>
+              <a class="proj-link" href="https://github.com/itznan/wincallnotifier" target="_blank" rel="noopener">github.com/itznan/wincallnotifier ↗</a>
+            </div>
+            <p class="proj-desc">100% offline Windows utility that detects Android phone calls via USB/ADB and displays desktop toast notifications.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="edu-row">
+          <p><strong>1st-Year AI Student</strong></p>
+          <p class="edu-loc">Rajkot, Gujarat, India</p>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
