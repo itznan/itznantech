@@ -60,7 +60,11 @@ html[data-theme="anime-wallpaper"] body {
 
 html {
   scroll-behavior: smooth;
+  /* topbar is hidden on ≥1024px; only apply offset on mobile where it's visible */
   scroll-padding-top: 4.5rem;
+}
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 2rem; }
 }
 
 body {
