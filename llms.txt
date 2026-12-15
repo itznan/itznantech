@@ -1,0 +1,46 @@
+# Vishal (Itznan)
+
+> 1st-year AI student in Rajkot, Gujarat, India building native Windows system utilities, hardware/GPU tooling, MCP servers, and multi-agent developer workflows using AI coding agents and LLMs.
+
+AI agents can also query site content directly via Cloudflare Search for Agents:
+- Search endpoint: `GET https://itznan.tech/.well-known/search?q={query}` (returns Markdown results)
+
+## Pages
+
+- [Resume & Overview](https://itznan.tech/): Summary, key skills, highlighted projects, education, and contact links.
+- [Full Website & Projects](https://itznan.tech/site/): Complete list of 16 public GitHub repositories, tools of the trade, and contact channels.
+- [XML Sitemap](https://itznan.tech/sitemap.xml): Sitemap of indexed URLs.
+
+## Key Skills
+
+- **AI-Assisted Engineering:** Directing AI coding agents and LLMs to architect, debug, and ship complete applications
+- **System Architecture:** Windows desktop utilities, CLI tools, and multi-agent workflows
+- **Hardware & OS Integration:** Win32 / Windows API, WASAPI audio capture, HID lighting control, GPU shaders, ADB
+- **Ecosystems:** Rust, Go, Python, C#, Kotlin, JavaScript, TypeScript, SQL, FastAPI, React, Tailwind CSS, Node.js
+
+## Public Repositories
+
+- [fanrgbmpgb550](https://github.com/itznan/fanrgbmpgb550) (Rust): Native Rust CLI lighting controller for MSI MPG B550 motherboards and Gigabyte GPUs with WASAPI audio visualizer and custom JSON effects.
+- [dspd](https://github.com/itznan/dspd) (Rust): Fast, safe, single-binary disk benchmarking tool for Windows.
+- [netswitch](https://github.com/itznan/netswitch) (Rust): Minimal Windows 11 desktop utility to toggle network adapters, switch active internet routes, and run Ookla Speedtest CLI.
+- [stash](https://github.com/itznan/stash) (Kotlin): Minimalist, 100% offline Android personal finance, dual-wallet, and peer-to-peer debt tracker with Material 3.
+- [naantree](https://github.com/itznan/naantree) (Rust): Modular multi-agent coordination CLI and SKILL for autonomous coding agents sharing one repo and branch.
+- [naantree-skill](https://github.com/itznan/naantree-skill) (Markdown): Official skills.sh skill package for the naantree multi-agent coordination protocol.
+- [obs-mcp](https://github.com/itznan/obs-mcp) (TypeScript): Enhanced Model Context Protocol (MCP) server for OBS Studio with 100% v5 parity, dynamic filtering, compound tools, vision inspection, and safety guardrails.
+- [comix-downloader](https://github.com/itznan/comix-downloader) (Python): Python CLI downloader & scraper for comix.to manga, manhwa, and webtoons with search, library sync, ComicInfo.xml, and PDF generation.
+- [SRM.exe-2026-](https://github.com/itznan/SRM.exe-2026-) (Python): Educational technical analysis and reverse engineering research of the SRM secure exam browser.
+- [comixapi](https://github.com/itznan/comixapi) (Python): FastAPI REST API & scraper service for comix.to with Swagger UI, CORS image proxy, and Docker support.
+- [locsim](https://github.com/itznan/locsim) (Rust): Universal CLI-based location simulator in Rust for developer testing and mock location integration.
+- [wincallnotifier](https://github.com/itznan/wincallnotifier) (Rust): Lightweight, 100% offline Windows app that detects Android phone calls via USB/ADB and shows desktop toast notifications.
+- [pankha](https://github.com/itznan/pankha) (C# / Rust): Unified hardware fan control and telemetry application for 64-bit Windows.
+- [diagonalnet](https://github.com/itznan/diagonalnet) (Go): Pure Go zero-dependency deep learning engine with 13-channel spatial difference manifold calculus and CPU runtime.
+- [EverythingMoeAPI](https://github.com/itznan/EverythingMoeAPI) (Python): Unofficial FastAPI REST API and Python scraper for everythingmoe.com.
+- [nanaccel](https://github.com/itznan/nanaccel) (Rust): Lightweight GPU-accelerated video decoder, encoder, and shader processing engine in Rust.
+
+## Contact
+
+- Email: vishalxnan@gmail.com
+- GitHub: https://github.com/itznan
+- YouTube: https://www.youtube.com/@butterrnannnn
+- Discord: @itznan
+- Location: Rajkot, Gujarat, India (IST, UTC+5:30)
