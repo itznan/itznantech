@@ -1,6 +1,6 @@
 # Vishal (Itznan)
 
-> 1st-year AI student in Rajkot, Gujarat, India building native Windows system utilities, hardware/GPU tooling, MCP servers, and multi-agent developer workflows using AI coding agents and LLMs.
+> 1st-year B.Tech AI student in Rajkot, Gujarat, India building native Windows system utilities, hardware/GPU tooling, MCP servers, and multi-agent developer workflows using AI coding agents and LLMs.
 
 AI agents can also query site content directly via Cloudflare Search for Agents:
 - Search endpoint: `GET https://itznan.tech/.well-known/search?q={query}` (returns Markdown results)
