@@ -40,7 +40,6 @@
 }
 
 /* ── Anime Monochrome Wallpaper Theme ── */
-body.wallpaper-active,
 html[data-theme="anime-wallpaper"] body {
   --bg: #060709;
   --bg-raised: rgba(18, 20, 26, 0.78);
@@ -488,7 +487,6 @@ footer {
               visibility var(--duration-slow) var(--ease-smooth-out);
 }
 
-body.wallpaper-active .wallpaper-bg,
 html[data-theme="anime-wallpaper"] .wallpaper-bg {
   opacity: 1;
   visibility: visible;
@@ -521,7 +519,6 @@ html[data-theme="anime-wallpaper"] .wallpaper-bg {
 }
 
 /* Glassmorphism enhancements when wallpaper theme is active */
-body.wallpaper-active .terminal,
 html[data-theme="anime-wallpaper"] .terminal {
   background: rgba(16, 20, 26, 0.78);
   backdrop-filter: blur(16px);
@@ -530,12 +527,10 @@ html[data-theme="anime-wallpaper"] .terminal {
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
 }
 
-body.wallpaper-active .terminal:hover,
 html[data-theme="anime-wallpaper"] .terminal:hover {
   border-color: rgba(255, 255, 255, 0.35);
 }
 
-body.wallpaper-active .repo-list,
 html[data-theme="anime-wallpaper"] .repo-list {
   background: rgba(14, 18, 24, 0.72);
   backdrop-filter: blur(14px);
@@ -543,12 +538,10 @@ html[data-theme="anime-wallpaper"] .repo-list {
   border-color: var(--rule);
 }
 
-body.wallpaper-active .repo-row:hover,
 html[data-theme="anime-wallpaper"] .repo-row:hover {
   background: rgba(255, 255, 255, 0.06);
 }
 
-body.wallpaper-active .chip,
 html[data-theme="anime-wallpaper"] .chip {
   background: rgba(18, 22, 28, 0.75);
   backdrop-filter: blur(10px);
@@ -556,13 +549,11 @@ html[data-theme="anime-wallpaper"] .chip {
   border-color: var(--rule);
 }
 
-body.wallpaper-active .chip:hover,
 html[data-theme="anime-wallpaper"] .chip:hover {
   background: rgba(32, 38, 48, 0.9);
   border-color: var(--accent);
 }
 
-body.wallpaper-active .contact-block,
 html[data-theme="anime-wallpaper"] .contact-block {
   background: rgba(16, 20, 26, 0.78);
   backdrop-filter: blur(16px);
@@ -570,7 +561,6 @@ html[data-theme="anime-wallpaper"] .contact-block {
   border-color: var(--rule);
 }
 
-body.wallpaper-active nav.topbar,
 html[data-theme="anime-wallpaper"] nav.topbar {
   background: rgba(7, 9, 12, 0.75);
   backdrop-filter: blur(16px);
