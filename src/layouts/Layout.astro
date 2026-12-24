@@ -61,12 +61,16 @@ const jsonLd = {
 <meta property="og:url" content="https://itznan.tech/">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
+<meta property="og:image" content="https://itznan.tech/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://itznan.tech/">
 <meta name="twitter:title" content={title}>
 <meta name="twitter:description" content={description}>
+<meta name="twitter:image" content="https://itznan.tech/og.png">
 
 <!-- Structured Data (JSON-LD) -->
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd, null, 2)} />
