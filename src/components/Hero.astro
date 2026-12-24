@@ -1,3 +1,7 @@
+---
+import { showCapsule } from '../data/site.js';
+---
+
 <header class="hero" id="top">
   <p class="eyebrow t-shimmer" data-text="$ cat profile.txt">$ cat profile.txt</p>
   <h1 class="name">Itznan</h1>
@@ -13,7 +17,7 @@
     <ul>
       <li><a href="#about" class="side-link"><span class="side-indicator"></span><span class="side-text">~/about</span></a></li>
       <li><a href="#projects" class="side-link"><span class="side-indicator"></span><span class="side-text">~/projects</span></a></li>
-      <li><a href="#capsule" class="side-link"><span class="side-indicator"></span><span class="side-text">~/2027</span></a></li>
+      {showCapsule && <li><a href="#capsule" class="side-link"><span class="side-indicator"></span><span class="side-text">~/2027</span></a></li>}
       <li><a href="#stack" class="side-link"><span class="side-indicator"></span><span class="side-text">~/stack</span></a></li>
       <li><a href="#contact" class="side-link"><span class="side-indicator"></span><span class="side-text">~/contact</span></a></li>
     </ul>

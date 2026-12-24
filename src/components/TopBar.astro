@@ -1,5 +1,6 @@
 ---
 import WallpaperToggle from './WallpaperToggle.astro';
+import { showCapsule } from '../data/site.js';
 ---
 
 <nav class="topbar">
@@ -8,7 +9,7 @@ import WallpaperToggle from './WallpaperToggle.astro';
     <ul>
       <li><a href="#about">about</a></li>
       <li><a href="#projects">projects</a></li>
-      <li><a href="#capsule">2027</a></li>
+      {showCapsule && <li><a href="#capsule">2027</a></li>}
       <li><a href="#stack">stack</a></li>
       <li><a href="#contact">contact</a></li>
     </ul>
