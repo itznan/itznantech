@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Melon Tea";
-  src: url("Melon Tea.otf") format("opentype");
+  src: url("/Melon Tea.otf") format("opentype");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -497,7 +497,7 @@ html[data-theme="anime-wallpaper"] .wallpaper-bg {
 .wallpaper-img {
   position: absolute;
   inset: 0;
-  background-image: url("background/87146-755552-animegif.gif");
+  background-image: url("/background/87146-755552-animegif.gif");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -624,7 +624,6 @@ html[data-theme="anime-wallpaper"] nav.topbar {
 .wallpaper-toggle .wp-status {
   font-weight: 600;
 }
-
 
 .wallpaper-float {
   display: none;

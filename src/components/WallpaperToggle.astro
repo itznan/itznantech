@@ -1,0 +1,17 @@
+---
+interface Props {
+  floating?: boolean;
+}
+
+const { floating = false } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['wallpaper-toggle', { 'wallpaper-float': floating }, 'js-wallpaper-toggle', 'active']}
+  aria-pressed="true"
+  title="Disable anime wallpaper theme"
+>
+  <span class="wp-icon" aria-hidden="true">✦</span>
+  <span class="wp-label">Wallpaper: <span class="wp-status">On</span></span>
+</button>

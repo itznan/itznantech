@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WallpaperToggle from '../components/WallpaperToggle.astro';
+import TopBar from '../components/TopBar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Projects from '../components/Projects.astro';
+import Capsule from '../components/Capsule.astro';
+import Stack from '../components/Stack.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <!-- Blurred Anime Wallpaper Background Container -->
+  <div id="wallpaper-bg" class="wallpaper-bg" aria-hidden="true">
+    <div class="wallpaper-img"></div>
+    <div class="wallpaper-overlay"></div>
+  </div>
+
+  <!-- Floating Wallpaper Toggle Button (Desktop) -->
+  <WallpaperToggle floating={true} />
+
+  <TopBar />
+
+  <div class="split-layout">
+    <!-- Left Side: Fixed Profile & Navigation (Sticky on desktop) -->
+    <aside class="split-left">
+      <Hero />
+    </aside>
+
+    <!-- Right Side: Scrollable Content (About, Repositories, Stack, Contact) -->
+    <main class="split-right">
+      <About />
+      <Projects />
+      <Capsule />
+      <Stack />
+      <Contact />
+      <Footer />
+    </main>
+  </div>
+</Layout>

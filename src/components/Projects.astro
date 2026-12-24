@@ -1,0 +1,22 @@
+---
+import { projects } from '../data/projects.js';
+---
+
+<section id="projects" class="wide">
+  <span class="path">~/projects</span>
+  <h2>Repositories</h2>
+  <p class="lede" style="margin-bottom: 1.25rem;">Top 5 public projects, newest first.</p>
+
+  <div class="repo-list">
+    {projects.map((project) => (
+      <div class="repo-row">
+        <a class="repo-name" href={project.url} target="_blank" rel="noopener">{project.name}</a>
+        <span class="repo-lang">{project.lang}</span>
+        <p class="repo-note">
+          {project.note}{' '}
+          <a href={project.url} target="_blank" rel="noopener">→ repo</a>
+        </p>
+      </div>
+    ))}
+  </div>
+</section>
