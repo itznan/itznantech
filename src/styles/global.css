@@ -13,7 +13,7 @@
   --bg-subtle: #131a1e;
   --ink: #e8edf0;
   --ink-soft: #8fa5b0;
-  --ink-faint: #4B6270;
+  --ink-faint: #7a929f;
   --rule: #2F3D46;
   --rule-light: #3d4f5b;
   --accent: #6d94a8;
@@ -47,7 +47,7 @@ html[data-theme="anime-wallpaper"] body {
   --bg-subtle: rgba(26, 30, 38, 0.65);
   --ink: #f8fafc;
   --ink-soft: #c8d0da;
-  --ink-faint: #758090;
+  --ink-faint: #8b96a6;
   --rule: rgba(255, 255, 255, 0.14);
   --rule-light: rgba(255, 255, 255, 0.28);
   --accent: #ffffff;
