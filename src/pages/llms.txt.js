@@ -1,9 +1,16 @@
-# Vishal (Itznan)
+import { projects } from '../data/projects.js';
+
+export function GET() {
+  const repoLines = projects
+    .map((p) => `- [${p.name}](${p.url}) (${p.lang}): ${p.llmsNote ?? p.note}`)
+    .join('\n');
+
+  const body = `# Vishal (Itznan)
 
 > 1st-year B.Tech AI student in Rajkot, Gujarat, India building native Windows system utilities, hardware/GPU tooling, MCP servers, and multi-agent developer workflows using AI coding agents and LLMs.
 
 AI agents can also query site content directly via Cloudflare Search for Agents:
-- Search endpoint: `GET https://itznan.tech/.well-known/search?q={query}` (returns Markdown results)
+- Search endpoint: \`GET https://itznan.tech/.well-known/search?q={query}\` (returns Markdown results)
 
 ## Pages
 
@@ -19,11 +26,7 @@ AI agents can also query site content directly via Cloudflare Search for Agents:
 
 ## Top 5 Public Repositories
 
-- [comixapi](https://github.com/itznan/comixapi) (Python): FastAPI manga, manhwa & comic REST API for Comix with Swagger UI, CORS image proxy, SFW filter, library sync, and PDF, CBZ & EPUB downloads.
-- [comix-downloader](https://github.com/itznan/comix-downloader) (Python): Python CLI manga & comic downloader for Comix with aria2, library sync, ComicInfo.xml for Kavita/Komga/Mihon, PDF/CBZ/EPUB export, and local REST API.
-- [dspd](https://github.com/itznan/dspd) (Rust): Fast, safe, single-binary disk benchmarking for Windows.
-- [netswitch](https://github.com/itznan/netswitch) (Rust): Minimal Windows 11 desktop utility to toggle network adapters, switch active internet routes, and run Ookla Speedtest CLI.
-- [prism-mcp](https://github.com/itznan/prism-mcp) (TypeScript): Model Context Protocol (MCP) server for managing Prism Launcher instances, mods, worlds, logs, and launches.
+${repoLines}
 
 ## Contact
 
@@ -32,3 +35,11 @@ AI agents can also query site content directly via Cloudflare Search for Agents:
 - YouTube: https://www.youtube.com/@butterrnannnn
 - Discord: @itznan
 - Location: Rajkot, Gujarat, India (IST, UTC+5:30)
+`;
+
+  return new Response(body, {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+    },
+  });
+}

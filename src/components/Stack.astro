@@ -1,0 +1,23 @@
+---
+import { stackGroups } from '../data/stack.js';
+---
+
+<section id="stack">
+  <span class="path">~/stack</span>
+  <h2>Tools of the trade</h2>
+  <div class="stack-groups">
+    {stackGroups.map((group) => (
+      <div class="stack-group">
+        <div class="glabel">{group.label}</div>
+        <div class="stack-chips">
+          {group.items.map((item) => (
+            <span class="chip">
+              <svg viewBox={item.viewBox} aria-hidden="true" {...(item.extraAttrs ?? {})} set:html={item.icon} />
+              {item.name}
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
