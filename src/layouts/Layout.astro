@@ -87,13 +87,7 @@ const jsonLd = {
   } catch (e) {}
 </script>
 </head>
-<body class="wallpaper-active">
-<script is:inline>
-  if (document.documentElement.getAttribute('data-theme') === 'default') {
-    document.body.classList.remove('wallpaper-active');
-  }
-</script>
-
+<body>
 <slot />
 
 <script>
