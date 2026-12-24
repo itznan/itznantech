@@ -15,7 +15,7 @@ AI agents can also query site content directly via Cloudflare Search for Agents:
 ## Pages
 
 - [Website & Projects](https://itznan.tech/): About, top 5 public GitHub repositories, tools of the trade, and contact channels.
-- [XML Sitemap](https://itznan.tech/sitemap.xml): Sitemap of indexed URLs.
+- [XML Sitemap](https://itznan.tech/sitemap-index.xml): Sitemap of indexed URLs.
 
 ## Key Skills
 
