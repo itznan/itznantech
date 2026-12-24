@@ -506,6 +506,12 @@ html[data-theme="anime-wallpaper"] .wallpaper-bg {
   will-change: transform;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper-img {
+    background-image: url("/background/87146-755552-animegif-still.webp");
+  }
+}
+
 .wallpaper-overlay {
   position: absolute;
   inset: 0;
