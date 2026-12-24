@@ -3,6 +3,10 @@
 skills-lock.json
 node_modules/
 
+# Astro build output
+dist/
+.astro/
+
 # OS and Temp files
 .DS_Store
 Thumbs.db
