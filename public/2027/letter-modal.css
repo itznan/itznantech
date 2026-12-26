@@ -1,0 +1,395 @@
+/* Envelope opening animation + parchment stationery letter modal */
+.nan-letter-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: radial-gradient(ellipse at 50% 42%, rgba(28, 20, 14, 0.86) 0%, rgba(8, 7, 6, 0.94) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nan-letter-backdrop.is-visible {
+  opacity: 1;
+}
+
+.nan-letter-stage {
+  position: relative;
+  width: min(92vw, 440px);
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+/* ---------- Kraft envelope (behind card) ---------- */
+.nan-env {
+  position: relative;
+  width: min(88vw, 390px);
+  height: 256px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 500ms ease;
+}
+
+.nan-letter-backdrop.is-reading .nan-env {
+  transform: translateY(18px) scale(0.92) rotate(-3deg);
+}
+
+.nan-env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 224, 185, 0.14), transparent 55%),
+    linear-gradient(155deg, #c28753 0%, #a56a3b 52%, #8b542c 100%);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 232, 200, 0.25);
+}
+
+/* Inner cream lining visible when flap opens */
+.nan-env-inner {
+  position: absolute;
+  inset: 6px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #9b6032 0%, #7d4a25 100%);
+  overflow: hidden;
+}
+
+/* ---------- Stationery letter card ---------- */
+.nan-letter-card {
+  position: relative;
+  z-index: 3;
+  width: min(88vw, 410px);
+  max-height: 70dvh;
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(255, 255, 255, 0.6), transparent 60%),
+    linear-gradient(160deg, #fbf6ee 0%, #f3e8d8 58%, #ebdccc 100%);
+  color: #3a291d;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.22),
+    inset 0 0 28px rgba(139, 94, 56, 0.1);
+  transform: translateY(34px) scale(0.76);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease;
+}
+
+/* Card peek inside the opened envelope */
+.nan-letter-backdrop.is-open .nan-letter-card {
+  opacity: 1;
+  transform: translateY(-48px) scale(0.84);
+}
+
+/* Card fully pulled out for reading */
+.nan-letter-backdrop.is-reading .nan-letter-card {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.nan-letter-border-outer {
+  border: 1px solid rgba(110, 74, 48, 0.36);
+  padding: 5px;
+}
+
+.nan-letter-border-inner {
+  position: relative;
+  border: 1px solid rgba(110, 74, 48, 0.18);
+  padding: 1.5rem 1.55rem 1.35rem;
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+}
+
+.nan-letter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.nan-letter-kicker {
+  margin: 0;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(110, 74, 48, 0.72);
+}
+
+.nan-letter-title {
+  margin: 0.25rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: #3a291d;
+}
+
+.nan-letter-num {
+  font-size: 2.35rem;
+  font-weight: 300;
+  line-height: 0.9;
+  color: rgba(120, 82, 54, 0.26);
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+
+.nan-letter-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.05rem;
+}
+
+.nan-letter-rule::before,
+.nan-letter-rule::after {
+  content: "";
+  height: 1px;
+  background: rgba(110, 74, 48, 0.22);
+}
+
+.nan-letter-rule::before {
+  width: 2rem;
+}
+
+.nan-letter-rule::after {
+  flex: 1;
+}
+
+.nan-letter-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(145, 58, 48, 0.65);
+}
+
+.nan-letter-greeting {
+  margin: 0 0 0.85rem;
+  font-family: "Segoe Script", "Snell Roundhand", "Brush Script MT", "Apple Chancery", Georgia, serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  color: #5c3a23;
+}
+
+.nan-letter-body {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: #3c2c20;
+}
+
+.nan-letter-sign {
+  margin-top: 1.5rem;
+  text-align: right;
+}
+
+.nan-letter-sign-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: rgba(92, 58, 35, 0.72);
+}
+
+.nan-letter-sender {
+  margin: 0.15rem 0 0;
+  font-family: "Segoe Script", "Snell Roundhand", "Brush Script MT", "Apple Chancery", Georgia, serif;
+  font-size: 1.35rem;
+  color: #3a291d;
+}
+
+.nan-letter-foot {
+  margin-top: 1.15rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(110, 74, 48, 0.14);
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(110, 74, 48, 0.52);
+}
+
+/* ---------- Envelope front flaps ---------- */
+.nan-env-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: opacity 450ms ease;
+}
+
+.nan-env-left,
+.nan-env-right,
+.nan-env-bottom {
+  position: absolute;
+  inset: 0;
+}
+
+.nan-env-left {
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+  background: linear-gradient(135deg, #b87b48 0%, #9b6236 100%);
+}
+
+.nan-env-right {
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  background: linear-gradient(225deg, #c18652 0%, #a2683a 100%);
+}
+
+.nan-env-bottom {
+  clip-path: polygon(0 100%, 46% 52%, 54% 52%, 100% 100%);
+  background: linear-gradient(0deg, #a76c3d 0%, #c68c58 100%);
+  filter: drop-shadow(0 -2px 3px rgba(60, 32, 12, 0.25));
+}
+
+.nan-env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  z-index: 5;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), z-index 0s linear 240ms;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, #cb915b 0%, #ae713f 100%);
+  filter: drop-shadow(0 6px 10px rgba(40, 20, 8, 0.35));
+}
+
+.nan-letter-backdrop.is-open .nan-env-flap,
+.nan-letter-backdrop.is-reading .nan-env-flap {
+  transform: rotateX(176deg);
+  z-index: 1;
+}
+
+/* Crimson wax seal */
+.nan-wax-seal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  z-index: 6;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  background: radial-gradient(circle at 32% 30%, #b5322e 0%, #7d1917 62%, #520d0c 100%);
+  border: 2px solid rgba(255, 196, 180, 0.2);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.45),
+    inset 0 2px 6px rgba(255, 160, 145, 0.25),
+    inset 0 -3px 8px rgba(40, 4, 4, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 224, 210, 0.88);
+  font-family: Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 280ms ease;
+}
+
+.nan-letter-backdrop.is-open .nan-wax-seal,
+.nan-letter-backdrop.is-reading .nan-wax-seal {
+  transform: translate(-50%, -50%) scale(1.22) rotate(12deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* While reading, tuck the front envelope layer neatly behind the letter */
+.nan-letter-stage.is-env-behind .nan-env {
+  position: absolute;
+  z-index: 1;
+}
+
+.nan-letter-backdrop.is-reading .nan-env-pocket {
+  opacity: 0.35;
+}
+
+.nan-letter-hint {
+  margin: 0;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  color: rgba(232, 220, 204, 0.72);
+  letter-spacing: 0.06em;
+  transition: opacity 250ms ease;
+}
+
+.nan-letter-backdrop.is-reading .nan-letter-hint {
+  opacity: 0;
+  pointer-events: none;
+  height: 0;
+  margin: 0;
+}
+
+/* ---------- Action toolbar ---------- */
+.nan-letter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  z-index: 10;
+}
+
+.nan-letter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 232, 206, 0.22);
+  background: rgba(24, 18, 14, 0.78);
+  color: #f4ebe0;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.nan-letter-btn:hover {
+  border-color: rgba(242, 206, 162, 0.65);
+  background: rgba(42, 31, 22, 0.9);
+  transform: translateY(-1px);
+}
+
+.nan-letter-btn.is-primary {
+  background: #e9d7be;
+  border-color: #e9d7be;
+  color: #2b1d12;
+  font-weight: 600;
+}
+
+.nan-letter-btn.is-primary:hover {
+  background: #f5e7d2;
+  border-color: #f5e7d2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nan-letter-backdrop,
+  .nan-env,
+  .nan-env-flap,
+  .nan-wax-seal,
+  .nan-letter-card {
+    transition-duration: 0.01ms !important;
+  }
+}
