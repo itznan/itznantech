@@ -598,4 +598,10 @@
     renderCanvas: renderLetterCanvas,
     download: downloadLetterImage,
   };
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/2027/sw.js', { scope: '/2027/' }).catch(function () {});
+    });
+  }
 })();
