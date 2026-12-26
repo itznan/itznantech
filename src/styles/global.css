@@ -606,10 +606,17 @@ html[data-theme="anime-wallpaper"] nav.topbar {
 }
 
 .wallpaper-toggle .wp-icon {
-  font-size: 0.8125rem;
+  display: inline-flex;
+  align-items: center;
   line-height: 1;
   color: var(--accent);
   transition: transform var(--duration-fast) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
+}
+
+.icon {
+  display: inline-block;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
 }
 
 .wallpaper-toggle.active .wp-icon {
